@@ -3,8 +3,12 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
+
 from datetime import date, datetime
 from pathlib import Path
 
@@ -123,6 +127,23 @@ class CliTest(unittest.TestCase):
         code, out, _ = self.run_cli("stats", "--store", self.store_path)
         self.assertEqual(code, 0)
         self.assertIn("今天还没有记录", out)
+
+
+class ConsoleEncodingTest(unittest.TestCase):
+    def test_chinese_output_under_cp1252_console(self):
+        """英文 Windows(cp1252)控制台下,中文按 UTF-8 输出且不崩溃。"""
+        env = {**os.environ, "PYTHONIOENCODING": "cp1252", "PYTHONUTF8": "0",
+               "PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, "-m", "stopwatch", "stats",
+                 "--store", str(Path(tmp) / "sessions.json")],
+                capture_output=True, env=env)
+        self.assertEqual(result.returncode, 0,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("累计:0 次", result.stdout.decode("utf-8"))
+
 
 
 if __name__ == "__main__":

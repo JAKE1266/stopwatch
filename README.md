@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-12%20passing-success)
+![Tests](https://img.shields.io/badge/tests-13%20passing-success)
 
 ## ✨ 特性
 
@@ -15,7 +15,7 @@
 - 🏷 **标签统计**:今日与累计的次数 / 总时长,按标签汇总
 - 💾 **本地存储**:JSON 原子写入;`--store` 随意分库
 - 🔕 **零打扰**:无网络、无后台进程
-- 🧪 **12 个单元测试**;GitHub Actions 三系统 × 三 Python 版本 CI
+- 🧪 **13 个单元测试**;GitHub Actions 构建真实 wheel 后于三系统 × 三 Python 版本 CI
 
 ## 📦 安装
 
@@ -66,13 +66,13 @@ $ stopwatch stats
 
 ```
 stopwatch/
-├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(补录冒烟)
+├── .github/workflows/ci.yml   # CI:构建真实 wheel,三系统 × Python 3.9-3.13 离线安装验证
 ├── src/stopwatch/
 │   ├── core/
 │   │   ├── timer.py           # HH:MM:SS 渲染(纯函数)
 │   │   └── sessions.py        # 会话 JSON 存储(原子写入)
 │   └── cli.py                 # 命令行入口
-├── tests/                     # 12 个单元测试
+├── tests/                     # 13 个单元测试 + 已安装冒烟脚本
 └── pyproject.toml
 ```
 
